@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+</head>
+
+<body>
+    <div id="app">
+        <div class="flex justify-center mt-20">
+            <form class="bg-gray-200 w-96 py-5 px-10 rounded-lg shadow-lg">
+                <div>
+                    <label class="ml-2">🍕 Pizza: ₱30</label>
+                    <input v-model="input1" type="number" id="Pizza" placeholder="Enter Quantity"
+                        class="w-full py-2 border rounded-lg mb-4 text-center" />
+                </div>
+                <div>
+                    <label class="ml-2">🍔 Burger: ₱50</label>
+                    <input v-model="input2" type="number" id="Burger" placeholder="Enter Quantity"
+                        class="w-full py-2 border rounded-lg mb-4 text-center" />
+                </div>
+                <div>
+                    <button type="button" class="w-full bg-green-500 py-2 rounded-lg text-white hover:bg-green-600"
+                        @click="showtotal">Calculate
+                    </button>
+                </div>
+                <h1>Total: <span>{{displayTotal}}</span></h1>
+                <div>
+                    <input v-model="input3" type="number" placeholder="₱0.00"
+                        class="w-full py-2 border rounded-lg mb-4 text-center mt-5" />
+                </div>
+                <h1>change: <span>{{displayChange}}</span></h1>
+                <div>
+                    <button type="button" @click="clickPayment"
+                        class="w-full bg-green-500 py-2 rounded-lg text-white hover:bg-green-600">
+                        Pay
+                    </button>
+                </div>
+            </form>
+        </div>
+
+    </div>
+    <script>
+        Vue.createApp({
+            data() {
+                return {
+                    Pizza: 30,
+                    Burger: 50,
+                    input1: '',
+                    input2: '',
+                    totalChange: '',
+                    totalPizza: '',
+                    totalBurger: '',
+                    subTotal: '',
+                    input3: '',
+                    displayTotal: '',
+                    displayChange: '',
+                }
+            },
+            methods: {
+                showtotal() {
+                    this.totalPizza = this.Pizza * this.input1;
+                    this.totalBurger = this.Burger * this.input2;
+                    if (this.Pizza >= 1 && this.Burger >= 1) {
+                        this.displayTotal = this.subTotal = this.totalPizza + this.totalBurger;
+                    }
+
+                },
+                clickPayment() {
+                    this.totalPizza = this.Pizza * this.input1;
+                    this.totalBurger = this.Burger * this.input2;
+                    this.subTotal = this.totalPizza + this.totalBurger;
+                    if (this.subTotal <= this.input3) {
+                        this.displayChange = this.totalChange = this.input3 - this.subTotal;
+                    } else {
+                        alert(`Insufficient balance`)
+                    }
+                }
+
+            }
+
+        }).mount('#app')
+    </script>
+</body>
+
+</html>
